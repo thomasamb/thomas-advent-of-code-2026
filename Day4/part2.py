@@ -32,14 +32,17 @@ def find_instruction_for_barcode(barcode: str) -> int:
         char_map[code] = char_map.get(code, 0) + 1
     islands_raw = set([part for part in barcode.split("?") if part])
     islands = set()
+    max_repeating_substr_map = {}  # {char: repetitions}
     # Need to remove one character-repeating substrings
     for island in islands_raw:
         if len(set(island)) == 1:
-            islands.add(island)
+            max_repeating_substr_map[island[0]] = max(max_repeating_substr_map.get(island[0], 0), len(island))
         else:
             islands.add(island)
+    for k, v in max_repeating_substr_map.items():
+        islands.add(k * v)
     print(islands)
-    print(char_map)
+    # print(char_map)
     LOWER_BOUND = len(char_map.keys()) - 1  # Not counting '?'
     UPPER_BOUND = len(barcode)
     return UPPER_BOUND
