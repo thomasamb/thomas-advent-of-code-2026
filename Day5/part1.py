@@ -60,7 +60,7 @@ class Microwave:
             self.state = "".join(c for c in state_list)
 
 buttons = []
-with open("input0.txt", "r") as file:
+with open("input.txt", "r") as file:
     for line in file:
         buttons = re.findall(r"\[(.*?)\]", line.strip())
 print(buttons)
