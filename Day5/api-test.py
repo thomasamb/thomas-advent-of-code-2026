@@ -1,0 +1,66 @@
+import re
+
+
+class Microwave:
+    def __init__(self, state=None):
+        if state:
+            self.state = state
+        else:
+            self.state = "0"
+
+    def process_instruction(self, instruction: str) -> None:
+        if "*" in instruction:
+            self.multiply(int(instruction[1::]))
+        elif "/" in instruction:
+            self.divide(int(instruction[1::]))
+        elif "->" in instruction:
+            ops = instruction.split("->")
+            self.replace(ops[0], ops[1])
+        elif instruction == "oct":
+            self.octal()
+        elif instruction == "bksp":
+            self.backspace()
+        else:
+            self.simple_push(instruction)
+
+    def simple_push(self, instruction: str) -> None:
+        if self.state == "0":
+            self.state = instruction
+        else:
+            self.state += instruction
+
+    def multiply(self, operand: int) -> None:
+        numeric_state = int(self.state)
+        numeric_state *= operand
+        self.state = str(numeric_state)
+
+    def divide(self, operand: int) -> None:
+        numeric_state = int(self.state)
+        numeric_state //= operand
+        self.state = str(numeric_state)
+
+    def replace(self, op_1: str, op_2: str) -> None:
+        state_list = list(self.state)
+        for i in range(len(state_list)):
+            if state_list[i] == op_1:
+                state_list[i] = op_2
+        self.state = "".join(c for c in state_list)
+
+    def octal(self) -> None:
+        numeric_state = int(self.state)
+        octal_state = oct(numeric_state)
+        self.state = octal_state[2::]
+
+    def backspace(self) -> None:
+        state_list = list(self.state)
+        if self.state != "0":
+            state_list.pop()
+            if len(state_list) == 0:
+                self.state = "0"
+        else:
+            self.state = "".join(c for c in state_list)
+
+mw = Microwave()
+mw.process_instruction("9")
+mw.process_instruction("oct")
+mw.process_instruction("bksp")

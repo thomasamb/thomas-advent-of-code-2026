@@ -53,10 +53,9 @@ class Microwave:
 
     def backspace(self) -> None:
         state_list = list(self.state)
-        if self.state != "0":
-            state_list.pop()
-            if len(state_list) == 0:
-                self.state = "0"
+        state_list.pop()
+        if len(state_list) == 0:
+            self.state = "0"
         else:
             self.state = "".join(c for c in state_list)
 
@@ -70,8 +69,8 @@ print(buttons)
 cache = {}
 
 def dfs(mw: Microwave, presses: int) -> set[int]:
-    # Base Case 1: presses > 3
-    if presses >= 3:
+    # Base Case 1: presses >= 3
+    if presses == 3:
         return set([int(mw.state)])
     # Base Case 2: Return cached solution
     if (mw.state, presses) in cache:
@@ -79,12 +78,15 @@ def dfs(mw: Microwave, presses: int) -> set[int]:
         return cache[(mw.state, presses)]
 
     # Recursively try combinations of buttons, caching as it goes along
+    # Decision 1: No more presses
+    numeric_state = int(mw.state)
     numbers = set()
-    for b in buttons:
-        new_mw = Microwave(mw.state)
-        new_mw.process_instruction(b)
-        # numbers.add(int(c) for c in dfs(new_mw, presses + 1))
-        numbers.update(dfs(new_mw, presses + 1))
+    if presses <= 2:
+        for b in buttons:
+            new_mw = Microwave(mw.state)
+            new_mw.process_instruction(b)
+            numbers.update(dfs(new_mw, presses + 1))
+    numbers.add(numeric_state)
     cache[(mw.state, presses)] = numbers
     return cache[(mw.state, presses)]
 
