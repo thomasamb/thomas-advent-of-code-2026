@@ -6,18 +6,17 @@ def find_instruction(inst_len: int, barcode: str) -> tuple[bool, str]:
         for i in range(len(cur_inst)):
             if barcode[temp_l] == cur_inst[i]:
                 temp_l += 1
-                continue
             elif barcode[temp_l] == "?":
                 temp_l += 1
-                continue
             else:
                 if cur_inst[i] == "?":
                     # We're subbing out ? for the explicit code in our instruction
                     cur_inst[i] = barcode[temp_l]
                     temp_l += 1
-                    continue
                 else:
                     return False, ""  # An instruction of length inst_len is impossible
+        l += inst_len
+        r += inst_len
 
     # One more pass through to the end of barcode may be needed if r exceeded bounds
     ptr = 0
@@ -30,7 +29,7 @@ def find_instruction(inst_len: int, barcode: str) -> tuple[bool, str]:
                     return False, ""  # An instruction of length inst_len is impossible
         l += 1
         ptr += 1
-    return True, str(cur_inst)
+    return True, "".join(c for c in cur_inst)
 
 
 barcode = ""
