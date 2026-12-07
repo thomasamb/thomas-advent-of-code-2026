@@ -33,7 +33,7 @@ def find_instruction(inst_len: int, barcode: str) -> tuple[bool, str]:
 
 
 barcode = ""
-with open("input0.txt", "r") as file:
+with open("input.txt", "r") as file:
     for line in file:
         barcode += line.strip()
 for i in range(1, len(barcode)):
