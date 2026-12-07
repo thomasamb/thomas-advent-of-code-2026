@@ -43,13 +43,14 @@ def find_instruction_for_barcode(barcode: str) -> int:
         islands.add(k * v)
     print(islands)
     # print(char_map)
-    LOWER_BOUND = len(char_map.keys()) - 1  # Not counting '?'
-    UPPER_BOUND = len(barcode)
-    return UPPER_BOUND
+    instructions = 0
+    for i in islands:
+        instructions += len(i)
+    return instructions
 
 
 barcode = ""
-with open("input0.txt", "r") as file:
+with open("input.txt", "r") as file:
     for line in file:
         barcode += line.strip()
 
